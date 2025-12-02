@@ -1,0 +1,208 @@
+/* --- DEFINIÇÃO DE CORES (VARIÁVEIS) --- */
+/* Tema Claro (Padrão) */
+:root {
+    --bg-body: #f4f4f9;       /* Fundo da página */
+    --text-color: #333333;    /* Cor do texto */
+    --header-bg: #2c3e50;     /* Fundo do menu */
+    --header-text: #ffffff;   /* Texto do menu */
+    --card-bg: #ffffff;       /* Fundo dos cartões */
+    --accent-color: #2980b9;  /* Cor de destaque (botões/links) */
+}
+
+/* Tema Escuro (Ativado via JavaScript) */
+.dark-theme {
+    --bg-body: #121212;
+    --text-color: #e0e0e0;
+    --header-bg: #000000;
+    --header-text: #ffffff;
+    --card-bg: #1e1e1e;
+    --accent-color: #bb86fc;
+}
+
+/* --- RESET BÁSICO (Para tirar margens padrão do navegador) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Rolagem suave ao clicar nos links do menu */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s; /* Animação suave na troca de tema */
+}
+
+/* --- MENU DE NAVEGAÇÃO --- */
+header {
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    padding: 15px 0;
+    position: fixed; /* Mantém o menu preso no topo */
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.navbar {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--header-text);
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color); /* Muda cor ao passar o mouse */
+}
+
+#theme-toggle {
+    padding: 8px 15px;
+    background-color: var(--accent-color);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* --- ESTILOS DAS SEÇÕES --- */
+.section {
+    padding: 100px 20px 50px; /* Padding top alto para não ficar escondido atrás do menu */
+    min-height: 80vh; /* Cada seção ocupa quase a tela toda */
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+}
+
+h1 {
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent-color);
+    display: inline-block;
+}
+
+/* --- ESTILOS DOS CARTÕES (Cards) --- */
+.card, .project-card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-left: 5px solid var(--accent-color);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas */
+    gap: 20px;
+}
+
+/* Responsividade: em celular, fica 1 coluna só */
+@media (max-width: 600px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+    .nav-links {
+        display: none; /* Esconde menu em telas muito pequenas (simplificação) */
+    }
+}
+
+/* --- FORMULÁRIO --- */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.btn-submit {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+}
+
+.btn-submit:hover {
+    opacity: 0.9;
+}
+
+/*---Rodapé da página---*/
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    font-size: 14px;
+}
+/* --- ESTILO DA FOTO DE PERFIL --- */
+.profile-photo {
+    width: 150px;           /* Largura da foto */
+    height: 150px;          /* Altura da foto */
+    border-radius: 50%;     /* Deixa a foto redonda */
+    object-fit: cover;      /* Garante que a foto não fique esticada/deformada */
+    display: block;         /* Permite centralizar */
+    margin: 0 auto 20px;    /* Centraliza na horizontal e dá espaço embaixo */
+    border: 4px solid var(--accent-color); /* Borda na cor do tema */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Sombra suave */
+}
+/* --- LAYOUT DA SEÇÃO SOBRE MIM --- */
+
+/* No computador: Lado a Lado */
+.sobre-conteudo {
+    display: flex;          /* Ativa o modo flexível */
+    align-items: flex-start; /* Alinha tudo no topo */
+    gap: 30px;              /* Espaço entre a foto e o texto */
+}
+
+.lado-foto {
+    flex-shrink: 0;         /* Garante que a foto não encolha */
+}
+
+/* No Celular: Um embaixo do outro */
+@media (max-width: 768px) {
+    .sobre-conteudo {
+        flex-direction: column; /* Muda para coluna */
+        align-items: center;    /* Centraliza a foto */
+        text-align: center;     /* Centraliza o texto */
+    }
+}
